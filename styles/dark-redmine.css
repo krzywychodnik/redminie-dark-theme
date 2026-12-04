@@ -1,0 +1,803 @@
+/* ==========================================================================
+   Redmine Dark Theme — wyłącznie kolory (płaski ciemny motyw, bez efektów glossy)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --rd-bg-body: #121212;
+  --rd-bg-surface: #181818;
+  --rd-bg-elevated: #202020;
+  --rd-bg-hover: #2a2a2a;
+  --rd-bg-selected: #243447;
+  --rd-bg-header: #161616;
+  --rd-bg-top-menu: #0d0d0d;
+  --rd-bg-input: #141414;
+  --rd-bg-code: #101010;
+
+  --rd-border: #2f2f2f;
+  --rd-border-strong: #454545;
+
+  --rd-text: #dcdcdc;
+  --rd-text-strong: #f0f0f0;
+  --rd-text-muted: #9a9a9a;
+
+  --rd-link: #6ea8fe;
+  --rd-link-hover: #9ec5fe;
+
+  /* Stany i komunikaty (płaskie, ciemne odpowiedniki) */
+  --rd-notice-bg: #14281a;
+  --rd-notice-border: #2a5c38;
+  --rd-notice-text: #8ce0a3;
+
+  --rd-warning-bg: #2b2312;
+  --rd-warning-border: #664d1a;
+  --rd-warning-text: #f0c975;
+
+  --rd-error-bg: #2d1416;
+  --rd-error-border: #6e262c;
+  --rd-error-text: #f28b94;
+
+  /* Priorytety zadań */
+  --rd-prio-high-bg: #261b1b;
+  --rd-prio-urgent-bg: #2e1919;
+  --rd-prio-immediate-bg: #361717;
+  --rd-prio-low-bg: #161c24;
+
+  /* Diff */
+  --rd-diff-in-bg: #132a19;
+  --rd-diff-in-text: #9be6ad;
+  --rd-diff-out-bg: #2f1518;
+  --rd-diff-out-text: #f59aa3;
+}
+
+/* --------------------------------------------------------------------------
+   1. Główne kontenery i tekst
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text) !important;
+}
+
+#wrapper,
+#wrapper2,
+#wrapper3,
+#main,
+#content {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#sidebar {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#footer {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text-muted) !important;
+  border-top-color: var(--rd-border) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+p, li, dt, dd, span, label, th, td {
+  color: inherit;
+}
+
+hr {
+  background-color: var(--rd-border) !important;
+  border-color: var(--rd-border) !important;
+}
+
+a,
+a:link,
+a:visited {
+  color: var(--rd-link) !important;
+}
+
+a:hover,
+a:active {
+  color: var(--rd-link-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Nagłówek, górny pasek i menu
+   -------------------------------------------------------------------------- */
+#top-menu {
+  background-color: var(--rd-bg-top-menu) !important;
+  background-image: none !important;
+  color: var(--rd-text) !important;
+  border-bottom-color: var(--rd-border) !important;
+}
+
+#top-menu a {
+  color: var(--rd-text) !important;
+}
+
+#top-menu a:hover {
+  color: var(--rd-link-hover) !important;
+}
+
+#header {
+  background-color: var(--rd-bg-header) !important;
+  background-image: none !important;
+  color: var(--rd-text-strong) !important;
+  border-bottom-color: var(--rd-border) !important;
+}
+
+#header a {
+  color: var(--rd-text-strong) !important;
+}
+
+#main-menu,
+#main-menu.tabs,
+#main-menu ul {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  border-color: var(--rd-border) !important;
+}
+
+#main-menu .tabs-buttons,
+#main-menu .tabs-buttons button {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#main-menu .tabs-buttons button:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+#main-menu li a {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#main-menu li a:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+#main-menu li a.selected,
+#main-menu li a.selected:hover {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#main-menu .menu-children {
+  background-color: var(--rd-bg-elevated) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+#main-menu .menu-children li a {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+}
+
+#main-menu .menu-children li a:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+/* Dropdown wyboru projektu i inne .drdn */
+.drdn-trigger {
+  background-color: var(--rd-bg-input) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.drdn-content {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.drdn-items > * {
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.drdn-items > *:hover,
+.drdn-items > *.selected {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Boksy, zadania (Issues), komentarze (Journals), zakładki
+   -------------------------------------------------------------------------- */
+.box,
+.mypage-box,
+fieldset,
+#login-form,
+#login-form table,
+.splitcontent .box,
+div.wiki-page {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+fieldset legend {
+  color: var(--rd-text-strong) !important;
+}
+
+div.issue {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+div.issue .attributes,
+div.issue .description,
+div.issue .attachments,
+div.issue .relations,
+div.issue #issue_tree {
+  border-color: var(--rd-border) !important;
+}
+
+div.issue .author,
+.journal .author,
+.note-header,
+.info,
+.metadata,
+.description .contextual,
+.contextual {
+  color: var(--rd-text-muted) !important;
+}
+
+#history .journal,
+.journal {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.journal.has-notes {
+  background-color: var(--rd-bg-surface) !important;
+}
+
+.journal.private-notes {
+  background-color: #1f1a1c !important;
+  border-left-color: #8c3b4a !important;
+}
+
+.journal h4 {
+  background-color: var(--rd-bg-elevated) !important;
+  border-color: var(--rd-border) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+/* Zakładki (.tabs) */
+#content .tabs ul {
+  border-bottom-color: var(--rd-border) !important;
+}
+
+#content .tabs ul li a {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text-muted) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#content .tabs ul li a:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+#content .tabs ul li a.selected {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+  border-bottom-color: var(--rd-bg-body) !important;
+}
+
+div.tabs-buttons {
+  background-color: var(--rd-bg-body) !important;
+  border-bottom-color: var(--rd-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Tabele i listy (issues, files, members, calendar, progress)
+   -------------------------------------------------------------------------- */
+table,
+table.list,
+table.cal,
+table.files,
+table.members,
+table.plugins,
+table.boards,
+table.messages,
+table.changesets,
+table.time-entries {
+  background-color: var(--rd-bg-body) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+table.list thead th,
+table.list th,
+table.cal th,
+table th {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+table.list td,
+table td {
+  border-color: var(--rd-border) !important;
+}
+
+table.list tbody tr,
+tr.odd {
+  background-color: var(--rd-bg-body) !important;
+}
+
+tr.even {
+  background-color: var(--rd-bg-surface) !important;
+}
+
+table.list tbody tr:hover,
+tr.issue:hover,
+tr.odd:hover,
+tr.even:hover {
+  background-color: var(--rd-bg-hover) !important;
+}
+
+tr.context-menu-selection,
+tr.context-menu-selection:hover {
+  background-color: var(--rd-bg-selected) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+tr.group,
+tr.group td {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+tr.closed,
+tr.closed a {
+  color: var(--rd-text-muted) !important;
+}
+
+tr.overdue td.due_date,
+.overdue {
+  color: var(--rd-error-text) !important;
+}
+
+/* Priorytety wierszy (subtelne ciemne odcienie) */
+tr.issue.priority-lowest,
+tr.issue.priority-1 {
+  background-color: var(--rd-prio-low-bg) !important;
+}
+
+tr.issue.priority-high2,
+tr.issue.priority-high3,
+tr.issue.priority-highest {
+  background-color: var(--rd-prio-high-bg) !important;
+}
+
+tr.issue.priority-highest {
+  background-color: var(--rd-prio-immediate-bg) !important;
+}
+
+/* Paski postępu */
+table.progress {
+  border-color: var(--rd-border-strong) !important;
+}
+
+table.progress td.closed {
+  background-color: #2f7d4b !important;
+}
+
+table.progress td.done {
+  background-color: #2a5c38 !important;
+}
+
+table.progress td.todo {
+  background-color: var(--rd-bg-elevated) !important;
+}
+
+/* Kalendarz */
+table.cal td {
+  background-color: var(--rd-bg-body) !important;
+  border-color: var(--rd-border) !important;
+}
+
+table.cal td.nwday {
+  background-color: var(--rd-bg-surface) !important;
+}
+
+table.cal td.today {
+  background-color: var(--rd-bg-selected) !important;
+}
+
+table.cal td.even,
+table.cal td.odd {
+  color: var(--rd-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Formularze, inputy, przyciski, edytor Wiki/Markdown (jstoolbar)
+   -------------------------------------------------------------------------- */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input:not([type]),
+textarea,
+select {
+  background-color: var(--rd-bg-input) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--rd-link) !important;
+  outline-color: var(--rd-link) !important;
+}
+
+input[disabled],
+textarea[disabled],
+select[disabled] {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text-muted) !important;
+}
+
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+button,
+.button {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
+button:hover,
+.button:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+/* Pasek narzędzi edytora tekstu (jstoolbar) */
+.jstElements {
+  background-color: var(--rd-bg-elevated) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.jstElements button {
+  background-color: var(--rd-bg-elevated) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.jstElements button:hover {
+  background-color: var(--rd-bg-hover) !important;
+}
+
+.jstEditor textarea {
+  background-color: var(--rd-bg-input) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Komunikaty (Flash), błędy, ostrzeżenia, badge'e
+   -------------------------------------------------------------------------- */
+div.flash.notice {
+  background-color: var(--rd-notice-bg) !important;
+  border-color: var(--rd-notice-border) !important;
+  color: var(--rd-notice-text) !important;
+}
+
+div.flash.warning,
+.warning,
+.conflict {
+  background-color: var(--rd-warning-bg) !important;
+  border-color: var(--rd-warning-border) !important;
+  color: var(--rd-warning-text) !important;
+}
+
+div.flash.error,
+#errorExplanation {
+  background-color: var(--rd-error-bg) !important;
+  border-color: var(--rd-error-border) !important;
+  color: var(--rd-error-text) !important;
+}
+
+.nodata {
+  background-color: var(--rd-bg-surface) !important;
+  border-color: var(--rd-border) !important;
+  color: var(--rd-text-muted) !important;
+}
+
+.badge {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.badge-status-open {
+  background-color: #192b3d !important;
+  color: #8cc4ff !important;
+  border-color: #2c4d6e !important;
+}
+
+.badge-status-closed {
+  background-color: #1b2e21 !important;
+  color: #8ce0a3 !important;
+  border-color: #2f593b !important;
+}
+
+.badge-private {
+  background-color: #361922 !important;
+  color: #f294ad !important;
+  border-color: #6b2d40 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Menu kontekstowe, modale jQuery UI, podpowiedzi, select2, ajax-indicator
+   -------------------------------------------------------------------------- */
+#context-menu,
+#context-menu ul,
+#context-menu ul ul {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+#context-menu li a {
+  color: var(--rd-text) !important;
+}
+
+#context-menu li:hover,
+#context-menu li a:hover {
+  background-color: var(--rd-bg-hover) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+.ui-widget-content,
+.ui-dialog,
+.ui-dialog-content,
+.ui-autocomplete,
+.ui-datepicker,
+.ui-menu {
+  background-color: var(--rd-bg-surface) !important;
+  background-image: none !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.ui-widget-header,
+.ui-dialog-titlebar,
+.ui-datepicker-header {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default {
+  background-color: var(--rd-bg-elevated) !important;
+  background-image: none !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.ui-state-hover,
+.ui-state-focus,
+.ui-state-active,
+.ui-menu-item-wrapper.ui-state-active {
+  background-color: var(--rd-bg-hover) !important;
+  background-image: none !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple,
+.select2-dropdown {
+  background-color: var(--rd-bg-input) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--rd-bg-selected) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+#ajax-indicator {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Wiki, kod, podświetlanie składni, Diff, Repozytorium, Gantt
+   -------------------------------------------------------------------------- */
+pre,
+code,
+.wiki pre,
+.wiki code {
+  background-color: var(--rd-bg-code) !important;
+  color: #e2e2e2 !important;
+  border-color: var(--rd-border) !important;
+}
+
+blockquote {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text-muted) !important;
+  border-left-color: var(--rd-border-strong) !important;
+}
+
+.wiki table,
+.wiki table td,
+.wiki table th {
+  border-color: var(--rd-border) !important;
+}
+
+.wiki table th {
+  background-color: var(--rd-bg-elevated) !important;
+}
+
+.wiki-anchor {
+  color: var(--rd-text-muted) !important;
+}
+
+ul.toc,
+.wiki ul.toc,
+ul.toc.right,
+ul.toc.left {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+ul.toc strong,
+ul.toc li {
+  color: var(--rd-text-strong) !important;
+}
+
+#sidebar-switch-panel,
+#sidebar-switch-button,
+.flyout-menu {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+/* Aktywność (#activity), Roadmap i wyniki wyszukiwania */
+#activity h3,
+#roadmap h3.version,
+.version-overview h3 {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#activity dl,
+#activity dt,
+#activity dd,
+#search-results dt,
+#search-results dd {
+  background-color: transparent !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+#activity span.time,
+#activity dd span.description,
+#activity dd span.author {
+  color: var(--rd-text-muted) !important;
+}
+
+/* Ikony SVG w Redmine 6+ */
+svg.icon-svg {
+  stroke: var(--rd-text-muted);
+}
+
+/* Repozytorium i Diff */
+table.filecontent {
+  background-color: var(--rd-bg-code) !important;
+  border-color: var(--rd-border) !important;
+}
+
+table.filecontent th.line-num,
+table.filecontent td.line-num {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text-muted) !important;
+  border-color: var(--rd-border) !important;
+}
+
+table.filecontent th.filename {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text-strong) !important;
+}
+
+.diff_in,
+td.diff_in {
+  background-color: var(--rd-diff-in-bg) !important;
+  color: var(--rd-diff-in-text) !important;
+}
+
+.diff_out,
+td.diff_out {
+  background-color: var(--rd-diff-out-bg) !important;
+  color: var(--rd-diff-out-text) !important;
+}
+
+/* Podstawowe podświetlanie składni (Rouge / CodeRay) */
+.syntaxhl .c, .syntaxhl .c1, .syntaxhl .cm { color: #7a8694 !important; }
+.syntaxhl .k, .syntaxhl .kd, .syntaxhl .kn, .syntaxhl .kp, .syntaxhl .kr, .syntaxhl .kt { color: #c792ea !important; }
+.syntaxhl .s, .syntaxhl .s1, .syntaxhl .s2, .syntaxhl .sb, .syntaxhl .sc { color: #a5d6a7 !important; }
+.syntaxhl .m, .syntaxhl .mi, .syntaxhl .mf, .syntaxhl .mh { color: #f78c6c !important; }
+.syntaxhl .n, .syntaxhl .na, .syntaxhl .nb, .syntaxhl .nc, .syntaxhl .nf { color: #82aaff !important; }
+.syntaxhl .o, .syntaxhl .p { color: #dcdcdc !important; }
+
+/* Gantt */
+.gantt_hdr {
+  background-color: var(--rd-bg-elevated) !important;
+  border-color: var(--rd-border) !important;
+  color: var(--rd-text) !important;
+}
+
+.gantt_subjects,
+.gantt_subjects_container {
+  background-color: var(--rd-bg-body) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.gantt_selected_column_content {
+  background-color: var(--rd-bg-surface) !important;
+}
+
+/* Paginacja */
+.pagination ul.pages li,
+.pagination ul.pages li a,
+.pagination ul.pages li span {
+  background-color: var(--rd-bg-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
+
+.pagination ul.pages li.current span {
+  background-color: var(--rd-bg-selected) !important;
+  color: var(--rd-text-strong) !important;
+  border-color: var(--rd-link) !important;
+}
+
+.pagination ul.pages li a:hover {
+  background-color: var(--rd-bg-hover) !important;
+}
+
+/* Tooltipy Redmine */
+.tooltip:hover span.tip {
+  background-color: var(--rd-bg-elevated) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}

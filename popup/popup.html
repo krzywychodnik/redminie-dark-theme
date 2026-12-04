@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redmine Dark Theme</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Redmine Dark</h1>
+      <span id="status-badge" class="badge">Sprawdzanie...</span>
+    </header>
+
+    <section class="section">
+      <div class="row">
+        <span class="label">Domena:</span>
+        <span id="hostname" class="value mono">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Wykryto Redmine:</span>
+        <span id="detected" class="value">—</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <label class="toggle-row">
+        <span>Ciemny motyw (globalnie)</span>
+        <input type="checkbox" id="toggle-global" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Własne skrypty JS</span>
+        <input type="checkbox" id="toggle-js" />
+      </label>
+    </section>
+
+    <section class="section">
+      <div class="label-block">Tryb dla tej domeny:</div>
+      <div class="mode-group">
+        <button type="button" class="mode-btn" data-mode="auto">Auto</button>
+        <button type="button" class="mode-btn" data-mode="force_on">Wymuś WŁ.</button>
+        <button type="button" class="mode-btn" data-mode="force_off">Wymuś WYŁ.</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
